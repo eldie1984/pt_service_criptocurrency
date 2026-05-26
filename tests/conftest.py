@@ -3,9 +3,7 @@ import asyncio
 from fastapi.testclient import TestClient
 from httpx import AsyncClient
 from unittest.mock import Mock, patch
-import tempfile
-import os
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from app.main import app
 from app.config import settings
@@ -35,10 +33,14 @@ async def async_client():
 @pytest.fixture
 def mock_settings():
     """Mock settings for testing."""
-    with patch.object(settings, 'COINGECKO_API_URL', 'https://api.coingecko.com/api/v3'), \
-         patch.object(settings, 'COINMARKETCAP_API_URL', 'https://pro-api.coinmarketcap.com/v1'), \
-         patch.object(settings, 'COINMARKETCAP_API_KEY', 'test-api-key'), \
-         patch.object(settings, 'CACHE_TTL_SECONDS', 60):
+    with (
+        patch.object(settings, "COINGECKO_API_URL", "https://api.coingecko.com/api/v3"),
+        patch.object(
+            settings, "COINMARKETCAP_API_URL", "https://pro-api.coinmarketcap.com/v1"
+        ),
+        patch.object(settings, "COINMARKETCAP_API_KEY", "test-api-key"),
+        patch.object(settings, "CACHE_TTL_SECONDS", 60),
+    ):
         yield settings
 
 
@@ -51,25 +53,22 @@ def mock_price_data():
             "usd_24h_change": 2.5,
             "usd_7d_change": 5.2,
             "usd_market_cap": 850000000000,
-            "usd_24h_vol": 25000000000
+            "usd_24h_vol": 25000000000,
         },
         "ethereum": {
             "usd": 3000.0,
             "usd_24h_change": 1.8,
             "usd_7d_change": 3.1,
             "usd_market_cap": 360000000000,
-            "usd_24h_vol": 15000000000
-        }
+            "usd_24h_vol": 15000000000,
+        },
     }
 
 
 @pytest.fixture
 def mock_user_headers():
     """Mock user headers for testing."""
-    return {
-        "X-User-ID": "test-user-123",
-        "X-User-Name": "testuser@example.com"
-    }
+    return {"X-User-ID": "test-user-123", "X-User-Name": "testuser@example.com"}
 
 
 @pytest.fixture
@@ -81,17 +80,17 @@ def sample_portfolio_data():
                 "symbol": "BTC",
                 "name": "Bitcoin",
                 "quantity": 0.5,
-                "average_buy_price": 40000.0
+                "average_buy_price": 40000.0,
             },
             {
                 "symbol": "ETH",
                 "name": "Ethereum",
                 "quantity": 2.0,
-                "average_buy_price": 2500.0
-            }
+                "average_buy_price": 2500.0,
+            },
         ],
         "total_invested": 25000.0,
-        "last_updated": datetime.utcnow()
+        "last_updated": datetime.utcnow(),
     }
 
 
